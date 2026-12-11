@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#a91628">
+  <meta name="description" content="Découvrez le Sport Lisboa e Benfica : son histoire, l'Estádio da Luz et la passion des Aigles.">
+  <title>Benfica — L'orgueil de Lisbonne</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --red: #a91628;
+      --red-dark: #761020;
+      --gold: #d3ae69;
+      --ink: #191714;
+      --paper: #f7f5f0;
+      --muted: #716e67;
+      --line: rgba(25, 23, 20, .14);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .topline { height: 5px; background: linear-gradient(90deg, var(--red) 0 62%, var(--gold) 62%); }
+    header {
+      position: absolute;
+      z-index: 2;
+      top: 5px;
+      width: 100%;
+      color: white;
+    }
+    .nav {
+      min-height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,.25);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: white;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .14em;
+    }
+    .crest {
+      display: grid;
+      width: 43px;
+      aspect-ratio: 1;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.75);
+      border-radius: 50%;
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 21px;
+      letter-spacing: 0;
+    }
+    .nav-links { display: flex; gap: 34px; align-items: center; }
+    .nav-links a {
+      color: rgba(255,255,255,.88);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--gold); }
+    .menu-toggle {
+      display: none;
+      padding: 9px 12px;
+      border: 1px solid rgba(255,255,255,.65);
+      border-radius: 2px;
+      background: transparent;
+      color: white;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .hero {
+      position: relative;
+      display: flex;
+      min-height: min(750px, 94vh);
+      min-height: min(750px, 94svh);
+      align-items: center;
+      overflow: hidden;
+      background: #351216;
+      color: white;
+    }
+    .hero::before {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(28, 8, 12, .88) 0%, rgba(39, 10, 15, .66) 46%, rgba(25, 13, 12, .24) 100%),
+        linear-gradient(0deg, rgba(18, 12, 9, .45), transparent 40%),
+        url("https://images.unsplash.com/photo-1508098682722-e99c643e7f0b?auto=format&fit=crop&w=2200&q=85") center 48% / cover;
+      content: "";
+    }
+    .hero-content { position: relative; z-index: 1; padding-top: 85px; }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 30px; height: 1px; background: currentColor; content: ""; }
+    h1 {
+      max-width: 760px;
+      margin: 23px 0 20px;
+      font-family: var(--serif);
+      font-size: clamp(56px, 9vw, 112px);
+      font-weight: 400;
+      letter-spacing: -.055em;
+      line-height: .96;
+    }
+    h1 span { color: var(--gold); font-style: italic; }
+    .hero-copy { max-width: 490px; color: rgba(255,255,255,.8); font-size: 16px; line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 34px; }
+    .button {
+      display: inline-flex;
+      min-height: 49px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 21px;
+      border: 1px solid var(--gold);
+      background: var(--gold);
+      color: #211b12;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .11em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: background .2s ease, color .2s ease;
+    }
+    .button:hover { background: transparent; color: white; }
+    .button-outline { border-color: rgba(255,255,255,.62); background: transparent; color: white; }
+    .button-outline:hover { border-color: var(--gold); background: var(--gold); color: var(--ink); }
+    .hero-caption {
+      position: absolute;
+      right: max(24px, calc((100% - 1160px) / 2));
+      bottom: 30px;
+      color: rgba(255,255,255,.7);
+      font-size: 10px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .facts { background: var(--red); color: white; }
+    .facts-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .fact { min-height: 125px; display: flex; flex-direction: column; justify-content: center; padding: 22px 28px; border-right: 1px solid rgba(255,255,255,.2); }
+    .fact:first-child { border-left: 1px solid rgba(255,255,255,.2); }
+    .fact strong { color: var(--gold); font-family: var(--serif); font-size: 34px; font-weight: 400; }
+    .fact span { margin-top: 7px; color: rgba(255,255,255,.83); font-size: 10px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    section { scroll-margin-top: 30px; }
+    .intro { padding-block: 112px 105px; }
+    .intro-grid { display: grid; grid-template-columns: .82fr 1.18fr; gap: 11%; align-items: start; }
+    .section-label { margin: 8px 0 18px; color: var(--red); font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    h2 { margin: 0; font-family: var(--serif); font-size: clamp(38px, 5vw, 62px); font-weight: 400; letter-spacing: -.04em; line-height: 1.07; }
+    .intro-copy { padding-top: 3px; color: var(--muted); font-size: 16px; line-height: 1.9; }
+    .intro-copy p { margin: 0 0 20px; }
+    .text-link { display: inline-flex; gap: 12px; align-items: center; margin-top: 8px; color: var(--red); font-size: 11px; font-weight: 800; letter-spacing: .1em; text-decoration: none; text-transform: uppercase; }
+    .text-link::after { content: "→"; font-size: 17px; transition: transform .2s ease; }
+    .text-link:hover::after { transform: translateX(4px); }
+    .history { background: #eeece6; padding-block: 92px 100px; }
+    .history-heading { display: flex; justify-content: space-between; gap: 30px; align-items: end; margin-bottom: 47px; }
+    .history-heading p { max-width: 330px; margin: 0 0 5px; color: var(--muted); font-size: 14px; line-height: 1.75; }
+    .timeline { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+    .milestone { position: relative; padding: 27px 32px 0 0; }
+    .milestone::before { position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--red); content: ""; }
+    .milestone time { color: var(--red); font-family: var(--serif); font-size: 32px; }
+    .milestone h3 { margin: 15px 0 9px; font-size: 14px; }
+    .milestone p { max-width: 290px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .stadium {
+      position: relative;
+      min-height: 465px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: #31241d;
+      color: white;
+    }
+    .stadium::before { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(25,17,14,.91), rgba(25,17,14,.56) 52%, rgba(25,17,14,.18)), url("https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=2000&q=85") center 54% / cover; content: ""; }
+    .stadium-copy { position: relative; max-width: 550px; padding-block: 80px; }
+    .stadium h2 { max-width: 470px; }
+    .stadium p { max-width: 440px; margin: 20px 0 28px; color: rgba(255,255,255,.79); font-size: 15px; line-height: 1.8; }
+    .stadium .section-label { color: var(--gold); }
+    .values { padding-block: 100px; }
+    .values-heading { max-width: 610px; margin-bottom: 42px; }
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+    .value-card { padding: 27px 34px 0 0; }
+    .value-icon { display: grid; width: 40px; height: 40px; place-items: center; margin-bottom: 24px; border: 1px solid var(--gold); border-radius: 50%; color: var(--red); font-family: var(--serif); font-size: 19px; }
+    .value-card h3 { margin: 0 0 10px; font-family: var(--serif); font-size: 23px; font-weight: 400; }
+    .value-card p { max-width: 300px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    footer { padding-block: 32px; background: #201d19; color: white; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-brand { font-size: 11px; font-weight: 800; letter-spacing: .13em; }
+    footer p { margin: 0; color: rgba(255,255,255,.58); font-size: 11px; }
+
+    @media (max-width: 700px) {
+      .wrap { width: min(100% - 36px, 540px); }
+      .nav { min-height: 72px; }
+      .menu-toggle { display: block; }
+      .nav-links {
+        position: absolute;
+        top: 72px;
+        right: 18px;
+        left: 18px;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 18px;
+        border: 1px solid rgba(255,255,255,.2);
+        background: #68101c;
+      }
+      .nav-links.is-open { display: flex; flex-direction: column; }
+      .nav-links a { padding-block: 14px; border-bottom: 1px solid rgba(255,255,255,.13); }
+      .nav-links a:last-child { border-bottom: 0; }
+      .hero { min-height: 680px; min-height: 88svh; }
+      .hero::before { background-position: 57% center; }
+      .hero-content { padding-top: 62px; }
+      .hero-copy { font-size: 14px; }
+      .hero-caption { right: 18px; bottom: 19px; font-size: 8px; }
+      .facts-grid { grid-template-columns: repeat(2, 1fr); }
+      .fact { min-height: 105px; padding: 18px; border-bottom: 1px solid rgba(255,255,255,.2); }
+      .fact:nth-child(odd) { border-left: 1px solid rgba(255,255,255,.2); }
+      .fact strong { font-size: 29px; }
+      .fact span { font-size: 9px; }
+      .intro { padding-block: 74px; }
+      .intro-grid { grid-template-columns: 1fr; gap: 23px; }
+      .intro-copy { font-size: 14px; }
+      .history { padding-block: 72px; }
+      .history-heading { align-items: start; flex-direction: column; margin-bottom: 35px; }
+      .timeline { grid-template-columns: 1fr; margin-left: 4px; border-top: 0; border-left: 1px solid var(--line); }
+      .milestone { padding: 0 0 31px 25px; }
+      .milestone::before { top: 5px; left: -5px; }
+      .milestone h3 { margin-top: 8px; }
+      .stadium { min-height: 420px; }
+      .stadium::before { background-position: 57% center; }
+      .stadium-copy { padding-block: 65px; }
+      .values { padding-block: 72px; }
+      .values-grid { grid-template-columns: 1fr; }
+      .value-card { display: grid; grid-template-columns: 42px 1fr; column-gap: 17px; padding: 23px 0; border-bottom: 1px solid var(--line); }
+      .value-icon { grid-row: span 2; margin: 0; }
+      .value-card h3 { margin: 2px 0 7px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline" aria-hidden="true"></div>
+  <header>
+    <nav class="nav wrap" aria-label="Navigation principale">
+      <a class="brand" href="#accueil" aria-label="Benfica, accueil">
+        <span class="crest" aria-hidden="true">SLB</span>
+        <span>SPORT LISBOA<br> E BENFICA</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <div class="nav-links" id="nav-links">
+        <a href="#club">Le club</a>
+        <a href="#histoire">Histoire</a>
+        <a href="#estadio">Estádio da Luz</a>
+        <a href="#valeurs">Nos couleurs</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil" aria-labelledby="hero-title">
+      <div class="hero-content wrap">
+        <div class="eyebrow">Lisbonne · Depuis 1904</div>
+        <h1 id="hero-title">Un club.<br>Une ville.<br><span>Une passion.</span></h1>
+        <p class="hero-copy">Plus qu'une équipe, Benfica est une histoire qui se raconte de génération en génération. Bienvenue au cœur des Aigles.</p>
+        <div class="hero-actions">
+          <a class="button" href="#club">Découvrir le club</a>
+          <a class="button button-outline" href="#histoire">Notre histoire</a>
+        </div>
+      </div>
+      <div class="hero-caption">Lisbonne, Portugal · O Glorioso</div>
+    </section>
+
+    <section class="facts" aria-label="Repères du club">
+      <div class="facts-grid wrap">
+        <div class="fact"><strong>1904</strong><span>Année de fondation</span></div>
+        <div class="fact"><strong>Lisbonne</strong><span>Notre ville</span></div>
+        <div class="fact"><strong>Águias</strong><span>Les Aigles</span></div>
+        <div class="fact"><strong>Estádio da Luz</strong><span>Notre maison</span></div>
+      </div>
+    </section>
+
+    <section class="intro" id="club">
+      <div class="intro-grid wrap">
+        <div>
+          <p class="section-label">Sport Lisboa e Benfica</p>
+          <h2>Le rouge de Lisbonne. Le cœur du Portugal.</h2>
+        </div>
+        <div class="intro-copy">
+          <p>Fondé dans la capitale portugaise, le Sport Lisboa e Benfica est l'un des clubs les plus emblématiques du pays. Sa devise, <em>E pluribus unum</em> — « de plusieurs, un » — exprime un esprit de rassemblement qui dépasse le terrain.</p>
+          <p>Dans les tribunes comme dans les rues de Lisbonne, les couleurs rouge et blanche se transmettent avec fierté. Ici, le football est une passion partagée, une mémoire collective et un rendez-vous qui unit les générations.</p>
+          <a class="text-link" href="#histoire">Remonter le temps</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="history" id="histoire">
+      <div class="wrap">
+        <div class="history-heading">
+          <div>
+            <p class="section-label">Une histoire vivante</p>
+            <h2>Des racines profondes.<br>Un regard vers l'avant.</h2>
+          </div>
+          <p>De ses premiers pas à Lisbonne aux grandes soirées européennes, Benfica écrit son histoire avec ses supporters.</p>
+        </div>
+        <div class="timeline">
+          <article class="milestone">
+            <time datetime="1904">1904</time>
+            <h3>La naissance d'un club</h3>
+            <p>Le Sport Lisboa voit le jour dans le quartier de Belém, à Lisbonne, porté par une poignée de passionnés.</p>
+          </article>
+          <article class="milestone">
+            <time datetime="1908">1908</time>
+            <h3>Une nouvelle union</h3>
+            <p>Le Sport Lisboa s'unit au Grupo Sport Benfica. Le club adopte le nom qui résonne aujourd'hui dans le monde entier.</p>
+          </article>
+          <article class="milestone">
+            <time>Les grandes heures</time>
+            <h3>Une aventure européenne</h3>
+            <p>Les années 1960 marquent une époque inoubliable, portée notamment par Eusébio et deux sacres européens consécutifs.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="stadium" id="estadio">
+      <div class="stadium-copy wrap">
+        <p class="section-label">La cathédrale</p>
+        <h2>Quand la Luz s'allume, Lisbonne retient son souffle.</h2>
+        <p>Inauguré en 2003, l'Estádio da Luz est le théâtre des grands rendez-vous du Benfica. Son nom, « le stade de la lumière », dit tout de l'émotion qui envahit ses tribunes les soirs de match.</p>
+        <a class="button" href="https://www.slbenfica.pt/" target="_blank" rel="noopener noreferrer">Visiter le site officiel</a>
+      </div>
+    </section>
+
+    <section class="values" id="valeurs">
+      <div class="wrap">
+        <div class="values-heading">
+          <p class="section-label">Portés par les mêmes couleurs</p>
+          <h2>Benfica, c'est bien plus que le jeu.</h2>
+        </div>
+        <div class="values-grid">
+          <article class="value-card">
+            <span class="value-icon" aria-hidden="true">✦</span>
+            <h3>Une passion sans frontières</h3>
+            <p>Des supporters de Lisbonne aux quatre coins du monde, le même blason rassemble une communauté immense.</p>
+          </article>
+          <article class="value-card">
+            <span class="value-icon" aria-hidden="true">∞</span>
+            <h3>La force du collectif</h3>
+            <p>« De plusieurs, un » : la devise du club célèbre l'unité, le partage et la force du groupe.</p>
+          </article>
+          <article class="value-card">
+            <span class="value-icon" aria-hidden="true">↗</span>
+            <h3>La passion transmise</h3>
+            <p>Une histoire qui se vit en famille, se raconte en tribune et se transmet d'une génération à l'autre.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner wrap">
+      <span class="footer-brand">SLB · SPORT LISBOA E BENFICA</span>
+      <p>Un site de présentation indépendant, réalisé avec passion pour Benfica.</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector("#nav-links");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      navLinks.classList.toggle("is-open", !isOpen);
+    });
+
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        menuToggle.setAttribute("aria-expanded", "false");
+        navLinks.classList.remove("is-open");
+      }
+    });
+  </script>
+</body>
+</html>
